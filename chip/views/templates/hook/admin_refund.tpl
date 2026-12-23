@@ -50,7 +50,11 @@
       } catch (e) {
         message = xhr.responseText || message;
       }
-      resultBox.innerHTML = '<span class="' + (xhr.status === 200 ? 'text-success' : 'text-danger') + '">' + message + '</span>';
+      var span = document.createElement('span');
+      span.className = xhr.status === 200 ? 'text-success' : 'text-danger';
+      span.textContent = message;
+      resultBox.textContent = '';
+      resultBox.appendChild(span);
       button.disabled = false;
     };
     xhr.send('ajax=1&action=refund&id_order=' + button.getAttribute('data-id-order'));

@@ -1,4 +1,14 @@
 == Changelog ==
+## [1.0.4] - 2026-12-23
+
+### Security
+- Bind CHIP callbacks to the local cart: require `payment['brand_id']` to match `CHIP_BRAND_ID`, require a non-empty `reference` equal to `id_cart`, and require `purchase.currency` plus `purchase.total_override`/`purchase.total` to match the cart total (fail closed when missing).
+- Validate only existing CHIP orders in the idempotent order check; pass the cart total to `validateOrder()`.
+- Refund controller now rejects unpaid orders and orders already in `PS_OS_REFUND`.
+- Admin refund/Test API XHR messages are rendered with `textContent` instead of `innerHTML`.
+- `ChipApi`: validate cached/fetched PEM keys, use strict `base64_decode()`, and reject non-2xx HTTP responses.
+- Callback error branches now persist `chip_payment_error` via `$this->context->cookie->write()`.
+
 ## [1.0.3] - 2026-08-24
 
 ### Fixed

@@ -40,6 +40,14 @@ class ChipRefundController extends ModuleAdminController
             $this->ajaxDieJson(array('success' => false, 'message' => $this->module->l('No valid CHIP purchase found for this order.')));
         }
 
+        // Only paid CHIP orders can be refunded, and only once.
+        if (!$order->hasBeenPaid()) {
+            $this->ajaxDieJson(array('success' => false, 'message' => $this->module->l('This order has not been paid and cannot be refunded.')));
+        }
+        if ((int) $order->getCurrentState() === (int) Configuration::get('PS_OS_REFUND')) {
+            $this->ajaxDieJson(array('success' => false, 'message' => $this->module->l('This order is already marked as refunded.')));
+        }
+
         // Refund the full paid amount (sen).
         $amount_sen = (int) round((float) $order->total_paid * 100);
         if ($amount_sen <= 0) {
