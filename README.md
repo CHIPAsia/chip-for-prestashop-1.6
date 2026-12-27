@@ -65,7 +65,7 @@ Configuration values are stored with the `CHIP_` prefix in `ps_configuration`.
      "success_redirect": "https://shop/module/chip/callback?id_cart=12",
      "failure_redirect": "https://shop/module/chip/callback?id_cart=12",
      "cancel_redirect": "https://shop/module/chip/callback?id_cart=12",
-     "creator_agent": "PrestaShop 1.6: 1.0.3",
+     "creator_agent": "PrestaShop 1.6: 1.0.5",
      "reference": "12",
      "platform": "prestashop",
      "purchase": {

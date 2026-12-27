@@ -1,4 +1,9 @@
 == Changelog ==
+## [1.0.5] - 2026-12-26
+
+### Security
+- The refund action now requires the `AdminOrders` edit permission (`Chip::canManageOrders()`) before loading the order or calling the CHIP API, and the order-page refund panel is hidden from employees without that permission.
+
 ## [1.0.4] - 2026-12-23
 
 ### Security
