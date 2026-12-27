@@ -359,6 +359,29 @@ class Chip extends PaymentModule
     }
 
     /**
+     * Whether the current back-office employee may perform order/refund
+     * actions. Mirrors the host AdminOrders permission: refunds are an order
+     * edit action, so view-only employees must not be able to trigger them.
+     *
+     * @return bool
+     */
+    public function canManageOrders()
+    {
+        if (!isset($this->context->employee) || !Validate::isLoadedObject($this->context->employee) || empty($this->context->employee->id)) {
+            return false;
+        }
+
+        $id_tab = (int) Tab::getIdFromClassName('AdminOrders');
+        if ($id_tab <= 0) {
+            return false;
+        }
+
+        $access = Profile::getProfileAccess((int) $this->context->employee->id_profile, $id_tab);
+
+        return is_array($access) && !empty($access['edit']);
+    }
+
+    /**
      * Hook displayAdminOrderContentOrder: refund button on the admin order page.
      *
      * @param array $params ['order' => Order]
@@ -366,7 +389,7 @@ class Chip extends PaymentModule
      */
     public function hookDisplayAdminOrderContentOrder($params)
     {
-        if (!$this->active) {
+        if (!$this->active || !$this->canManageOrders()) {
             return '';
         }
 

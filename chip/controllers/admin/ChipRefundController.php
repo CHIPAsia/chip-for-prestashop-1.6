@@ -26,6 +26,12 @@ class ChipRefundController extends ModuleAdminController
     {
         header('Content-Type: application/json');
 
+        // Refunds are an order edit action: require the host AdminOrders edit
+        // permission (token/login alone would let view-only employees refund).
+        if (!$this->module->canManageOrders()) {
+            $this->ajaxDieJson(array('success' => false, 'message' => $this->module->l('You do not have permission to refund this order.')));
+        }
+
         $id_order = (int) Tools::getValue('id_order', 0);
 
         $order = new Order($id_order);
