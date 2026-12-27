@@ -196,7 +196,7 @@ class ChipPaymentModuleFrontController extends ModuleFrontController
             'success_redirect' => $callback_url,
             'failure_redirect' => $callback_url,
             'cancel_redirect' => $callback_url,
-            'creator_agent' => 'PrestaShop 1.6: 1.0.3',
+            'creator_agent' => 'PrestaShop 1.6: 1.0.5',
             'reference' => (string) $cart->id,
             'platform' => 'prestashop',
             'purchase' => array(
